@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="A simple todo list that saves your tasks in the browser."
+        />
+        <title>Todo App</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js"></script>
+    </head>
+    <body>
+        <main class="app">
+            <h1>Todo List</h1>
+
+            <form id="todo-form">
+                <label for="todo-input" class="visually-hidden">New task</label>
+                <input
+                    type="text"
+                    id="todo-input"
+                    placeholder="What needs to be done?"
+                    autocomplete="off"
+                    maxlength="100"
+                />
+
+                <button type="submit">Add</button>
+            </form>
+
+            <p id="message" class="message" role="alert"></p>
+
+            <ul id="todo-list">
+                <li class="todo-item">
+                    <input type="checkbox" />
+                    <span class="todo-text">Sample task</span>
+                    <button type="button" class="delete-btn" aria-label="Delete task">X</button>
+                </li>
+            </ul>
+
+            <div class="footer-bar">
+                <span id="count">1 task left</span>
+                <button type="button" id="clear-completed">Clear completed</button>
+            </div>
+        </main>
+    </body>
+</html>
