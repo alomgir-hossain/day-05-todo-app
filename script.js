@@ -1,4 +1,4 @@
-// 1. Settings and elements
+//  Settings and elements
 const STORAGE_KEY = "todo-app-tasks";
 
 const form = document.querySelector("#todo-form");
@@ -12,13 +12,14 @@ const list = document.querySelector("#todo-list");
 const openCount = document.querySelector("#open-count");
 const clearBtn = document.querySelector("#clear-completed");
 
+// Error messages
 const emptyMessages = {
   all: "No tasks yet. Add your first one above.",
   active: "Nothing left to do.",
   done: "No completed tasks yet.",
 };
 
-// 2. State: the array is the truth, the page is a picture of it
+// State: the array is the truth, the page is a picture of it
 let todos = loadTodos();
 let filter = "all";
 
@@ -57,13 +58,7 @@ function showMessage(text) {
   message.textContent = text;
 }
 
-// 4. Small helpers
-function getInitials(text) {
-  const words = text.trim().split(/\s+/);
-  const letters = words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2);
-  return letters.toUpperCase();
-}
-
+// 4. Small helper
 function formatDate(timestamp) {
   return new Date(timestamp).toLocaleDateString("en-GB", {
     day: "numeric",
@@ -72,7 +67,7 @@ function formatDate(timestamp) {
 }
 
 // 5. Build one list item from one task object
-function createItem(todo) {
+function createItem(todo, index) {
   const li = document.createElement("li");
   li.className = todo.done ? "todo-item done" : "todo-item";
   li.dataset.id = todo.id;
@@ -80,7 +75,7 @@ function createItem(todo) {
   const avatar = document.createElement("div");
   avatar.className = "avatar";
   avatar.setAttribute("aria-hidden", "true");
-  avatar.textContent = getInitials(todo.text);
+  avatar.textContent = String(index + 1).padStart(2, "0");
 
   const body = document.createElement("div");
   const title = document.createElement("p");
@@ -150,8 +145,8 @@ function render() {
     empty.textContent = emptyMessages[filter];
     list.append(empty);
   } else {
-    visible.forEach(function (todo) {
-      list.append(createItem(todo));
+    visible.forEach(function (todo, index) {
+      list.append(createItem(todo, index));
     });
   }
 
